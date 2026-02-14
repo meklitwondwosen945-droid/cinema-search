@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from 'next/link';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,15 +20,33 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-slate-950 text-white`}>
+        {/* --- PROFESSIONAL NAVBAR --- */}
+        <nav className="sticky top-0 z-50 w-full border-b border-slate-800 bg-slate-900/80 backdrop-blur-md px-6 py-4">
+          <div className="max-w-7xl mx-auto flex justify-between items-center">
+            <Link href="/" className="text-2xl font-black tracking-tighter text-orange-500 hover:opacity-80 transition-opacity">
+              CINESEARCH
+            </Link>
+            <div className="flex gap-8 items-center font-medium">
+              <Link href="/" className="hover:text-orange-400 transition-colors">
+                Movies
+              </Link>
+              <Link href="/about" className="hover:text-orange-400 transition-colors">
+                About
+              </Link>
+            </div>
+          </div>
+        </nav>
+
+        {/* --- MAIN CONTENT AREA --- */}
+       <main className="pt-16 min-h-screen bg-slate-950">
+  {children}
+</main>
       </body>
     </html>
   );
